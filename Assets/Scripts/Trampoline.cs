@@ -4,25 +4,20 @@ public class Trampoline : MonoBehaviour
 {
     [SerializeField] float force = 10f;
 
-    [SerializeField] Transform anchor;
-    private Rigidbody rb;
-
-    void Start()
+    public void OnTriggerEnter(Collider collision)
     {
-        rb = GetComponent<Rigidbody>();
-    }
-
-    public void OnCollisionEnter(Collision collision)
-    {
-        if (collision.gameObject.CompareTag("Player"))
+        if (collision.CompareTag("Player"))
         {
             Rigidbody playerRb = collision.gameObject.GetComponent<Rigidbody>();
+            Rigidbody rb = GetComponent<Rigidbody>();
+            
+            playerRb.AddForce(Vector3.up * force, ForceMode.Impulse);
 
-            if (playerRb != null)
+            if (rb != null)
             {
-                playerRb.AddForce(Vector3.up * force, ForceMode.Impulse);
+                rb.AddForce(Vector3.up * force, ForceMode.Impulse);
+                Debug.Log("Player Launched");
             }
         }
-
     }
 }
